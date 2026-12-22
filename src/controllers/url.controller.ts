@@ -16,7 +16,8 @@ export const createUrlController = async (req:Request, res:Response) =>{
     }
     else{
         return res.status(400).json({
-            message: "Invalid request"
+            message: "Invalid request",
+            errors: result.error.issues
         });
     }
 

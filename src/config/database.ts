@@ -1,10 +1,12 @@
 import { Pool } from "pg";
+import { env } from "./env.js";
 
 export const pool = new Pool({
-    user: "postgres",
-    host: "localhost",
-    database: "url_shortener",
-    password: "anshi@0702",
-    port: 5432
+    user: env.DB_USER,
+    host: env.DB_HOST,
+    database: env.DB_NAME,
+    password: env.DB_PASSWORD,
+    port: env.DB_PORT
 });
+
 
