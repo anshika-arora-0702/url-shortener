@@ -3,7 +3,7 @@ import { z } from "zod";
 export const createUrlSchema = z.object({
     url: z.url()
         .trim()
-        .max(2048, "URL can't exceed 4000 chars")
+        .max(4000, "URL can't exceed 4000 chars")
 
         .refine((value) => {
 
@@ -35,7 +35,7 @@ export const createUrlSchema = z.object({
             catch {
                 return false;
             }
-            
+
         }, {
             message: "URLs containing credentials are not allowed"
         })

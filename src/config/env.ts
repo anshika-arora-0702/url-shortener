@@ -2,8 +2,7 @@ import { z } from "zod";
 
 const envSchema = z.object({
     PORT: z.coerce.number().default(3000),
-    BASE_URL: z.url(),
-
+    APP_BASE_URL: z.url(),
     DB_HOST: z.string().min(1),
     DB_PORT: z.coerce.number(),
     DB_NAME: z.string().min(1),

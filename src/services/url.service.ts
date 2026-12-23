@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { createUrl, getUrlByShortCode, incrementClickCount } from "../repositories/url.repository.js"
 import { DatabaseError } from "pg";
+import { env } from "../config/env.js";
 
 
 export function generateCode(){
@@ -24,11 +25,14 @@ export async function createShortUrl(url: string) {
     for(let attempt = 1 ; attempt <=5 ; attempt++){
 
         const shortCode = generateCode();
-        const baseUrl = process.env.BASE_URL;
+        const baseUrl = env.APP_BASE_URL;
 
         try{
             const savedUrl = await createUrl(id, url, shortCode);
-            return `${baseUrl}${shortCode}`
+            return {
+                ...savedUrl,
+                short_url: `${baseUrl}${shortCode}`
+            };
         }
 
         catch(error){
